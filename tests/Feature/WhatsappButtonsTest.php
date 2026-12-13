@@ -35,7 +35,7 @@ class WhatsappButtonsTest extends TestCase
         $this->get('/register')->assertOk()
             ->assertSee('data-wa="966500000000"', false)
             ->assertSee('إرسال عبر واتساب')
-            ->assertSee('id="inquiryWa"', false);
+            ->assertDontSee('id="inquiryWa"', false);
     }
 
     public function test_inquiry_form_shows_a_copy_without_a_number(): void
