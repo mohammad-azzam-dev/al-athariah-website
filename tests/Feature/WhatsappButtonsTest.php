@@ -12,7 +12,8 @@ class WhatsappButtonsTest extends TestCase
 
         $html = $this->get('/')->assertOk()->getContent();
 
-        $this->assertSame(2, substr_count($html, 'href="https://wa.me/966500000000?text='));
+        // the two buttons plus the floating button
+        $this->assertSame(3, substr_count($html, 'href="https://wa.me/966500000000?text='));
         $this->assertStringContainsString('ابدأ رحلتك — تواصل معنا عبر واتساب', $html);
         $this->assertStringContainsString('كيف أسجّل؟ — تواصل معنا عبر واتساب', $html);
     }
@@ -61,5 +62,15 @@ class WhatsappButtonsTest extends TestCase
 
         putenv('WHATSAPP_NUMBER');
         unset($_ENV['WHATSAPP_NUMBER'], $_SERVER['WHATSAPP_NUMBER']);
+    }
+
+    public function test_floating_button_is_on_every_public_page(): void
+    {
+        config(['athariyah.whatsapp.number' => '96171121871']);
+
+        foreach (['/', '/college', '/school', '/maqra', '/library', '/path', '/register'] as $url) {
+            $this->get($url)->assertOk()
+                ->assertSee('class="wa-float" href="https://wa.me/96171121871?text=', false);
+        }
     }
 }
