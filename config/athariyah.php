@@ -5,10 +5,10 @@ return [
     'short_name' => 'دار العلوم الأثرية',
     'tagline' => 'قسم التعليم عن بُعد',
 
-    // WhatsApp contact: international number, digits only (e.g. 9665XXXXXXXX).
-    // While it is empty, the WhatsApp buttons fall back to their normal page links.
+    // WhatsApp contact: international number, digits only. Default: +961 71 121 871.
+    // WHATSAPP_NUMBER in .env overrides it; set it to an empty value there to turn the WhatsApp links off.
     'whatsapp' => [
-        'number' => preg_replace('/\D+/', '', (string) env('WHATSAPP_NUMBER', '')),
+        'number' => preg_replace('/\D+/', '', (string) env('WHATSAPP_NUMBER', '96171121871')),
         'message' => env('WHATSAPP_MESSAGE', 'السلام عليكم، أودّ الاستفسار عن الدراسة والتسجيل في مجمع دار العلوم الأثرية.'),
     ],
 
