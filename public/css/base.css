@@ -338,3 +338,25 @@ h1, h2, h3, h4, .brand, .eyebrow { word-spacing: .14em; }
 
 /* WhatsApp buttons keep their own style and gain the icon */
 .btn--wa-icon svg { flex-shrink: 0; }
+
+/* Floating WhatsApp button (every public page), opposite the back-to-top button */
+.wa-float {
+  position: fixed; z-index: 90; inset-inline-start: calc(1rem + env(safe-area-inset-right, 0px)); bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; gap: .5rem; height: 56px; min-width: 56px; padding: 0 16px; border-radius: 999px;
+  background: #25D366; color: #fff; text-decoration: none; font-weight: 700;
+  box-shadow: 0 8px 22px rgba(37, 211, 102, .4), 0 2px 6px rgba(0, 0, 0, .18);
+  transition: transform .25s ease, box-shadow .25s ease, background-color .2s;
+}
+.wa-float svg { width: 28px; height: 28px; flex-shrink: 0; }
+.wa-float__label { font-size: .95rem; white-space: nowrap; }
+.wa-float:hover { background: #1ebe5a; color: #fff; transform: translateY(-3px); box-shadow: 0 12px 28px rgba(37, 211, 102, .5), 0 2px 6px rgba(0, 0, 0, .2); }
+.wa-float:focus-visible { outline: 3px solid var(--gold-300, #e8d29a); outline-offset: 3px; }
+/* a soft pulse ring that invites a tap */
+.wa-float::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); animation: wa-pulse 2.6s ease-out infinite; pointer-events: none; }
+@keyframes wa-pulse { 70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+/* phones: round icon only */
+@media (max-width: 639.98px) { .wa-float { width: 56px; padding: 0; justify-content: center; } .wa-float__label { display: none; } }
+@media (prefers-reduced-motion: reduce) { .wa-float::before { animation: none; } .wa-float, .wa-float:hover { transition: none; transform: none; } }
+/* keep it under open dialogs and the page loader */
+body:has(dialog[open]) .wa-float { display: none; }
+
