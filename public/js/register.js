@@ -49,12 +49,15 @@
 
     var wa = form.getAttribute('data-wa');
     if (wa) {
+      // Go straight to WhatsApp with the message filled in; no confirmation screen.
       var text = 'السلام عليكم، لدي استفسار عن مجمع دار العلوم الأثرية.\n\n' + details;
       var url = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(text);
-      var btn = document.getElementById('inquiryWa');
-      if (btn) btn.href = url;
-      // opened from the click itself, so browsers allow it; the button below is the fallback
-      window.open(url, '_blank', 'noopener');
+      var touch = window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches;
+      // Phones and tablets: open the WhatsApp app directly. Computers: WhatsApp in a new tab,
+      // or in this tab if the browser blocks new tabs.
+      var tab = touch ? null : window.open(url, '_blank');
+      if (tab) tab.opener = null; else window.location.href = url;
+      return;
     }
     form.hidden = true;
     done.hidden = false;
