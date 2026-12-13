@@ -3,7 +3,7 @@
 @section('title', 'المكتبة الأثرية')
 @section('description', 'فهرس قابل للبحث لكل كتاب ومتن ومقرر في مناهج المدرسة والكلية والمتون: ابحث بالعنوان أو المؤلف أو المادة، واعرف أين يُدرَّس.')
 
-@push('styles')<link rel="stylesheet" href="{{ asset('css/library.css') }}">@endpush
+@push('styles')<link rel="stylesheet" href="{{ \App\Support\Asset::v('css/library.css') }}">@endpush
 
 @php
     $groups = collect($data['groups'])->keyBy('id');
@@ -145,5 +145,5 @@
 
 @push('scripts')
 <script>window.LIBRARY_DATA = @json($js, JSON_UNESCAPED_UNICODE);</script>
-<script src="{{ asset('js/library.js') }}"></script>
+<script src="{{ \App\Support\Asset::v('js/library.js') }}"></script>
 @endpush

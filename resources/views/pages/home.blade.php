@@ -2,7 +2,7 @@
 
 @section('description', 'مجمع دار العلوم الأثرية — التعليم الشرعي الرقمي التفاعلي: المدرسة الأثرية، الكلية الأثرية، المقرأة، المتون العلمية والمكتبة. ابدأ رحلتك في طلب العلم.')
 
-@push('styles')<link rel="stylesheet" href="{{ asset('css/home.css') }}">@endpush
+@push('styles')<link rel="stylesheet" href="{{ \App\Support\Asset::v('css/home.css') }}">@endpush
 
 @php
     $star = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></svg>';
@@ -21,7 +21,7 @@
                 <h1 data-anim="fade-up" data-delay="100">رحلتك في <span class="hero__accent">طلب العلم</span> تبدأ من هنا</h1>
                 <p data-anim="fade-up" data-delay="250">مدرسة، وكلية، ومكتبة، ومقرأة في مكان واحد. تعلَّم العلم الشرعي من أصوله، بخطة واضحة تأخذ بيدك من أول متن إلى التخصص — مباشرًا وتفاعليًا من بيتك.</p>
                 <div class="hero__actions" data-anim="fade-up" data-delay="400">
-                    @include('partials.whatsapp-button', ['class' => 'btn btn--primary', 'label' => 'ابدأ رحلتك', 'fallback' => route('path')])
+                    @include('partials.whatsapp-button', ['class' => 'btn btn--primary', 'label' => 'ابدأ رحلتك'])
                     <a class="btn btn--ghost" href="#houses">استكشف الأقسام</a>
                 </div>
                 <ul class="hero__facts" aria-label="لمحة سريعة" data-anim="fade-up" data-delay="550">
@@ -174,7 +174,7 @@
                 <h2>جاهز لتبدأ؟</h2>
                 <p>اطّلع على شروط كل مستوى وخطوات الالتحاق.</p>
                 <div class="cta__actions">
-                    @include('partials.whatsapp-button', ['class' => 'btn btn--primary', 'label' => 'كيف أسجّل؟', 'fallback' => route('register')])
+                    @include('partials.whatsapp-button', ['class' => 'btn btn--primary', 'label' => 'كيف أسجّل؟'])
                 </div>
             </div>
         </div>

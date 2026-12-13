@@ -3,8 +3,8 @@
 @section('title', 'المدرسة الأثرية — برنامج درجات')
 @section('description', 'المدرسة الأثرية: برنامج «درجات» العلمي التدريجي في ٢٥ مادة، ويؤهلك للالتحاق بدبلوم العلوم الشرعية في الكلية الأثرية.')
 
-@push('styles')<link rel="stylesheet" href="{{ asset('css/school.css') }}">@endpush
-@push('scripts')<script src="{{ asset('js/school.js') }}"></script>@endpush
+@push('styles')<link rel="stylesheet" href="{{ \App\Support\Asset::v('css/school.css') }}">@endpush
+@push('scripts')<script src="{{ \App\Support\Asset::v('js/school.js') }}"></script>@endpush
 
 @php
     $star = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></svg>';
