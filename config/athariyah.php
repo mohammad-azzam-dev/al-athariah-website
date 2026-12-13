@@ -6,9 +6,9 @@ return [
     'tagline' => 'قسم التعليم عن بُعد',
 
     // WhatsApp contact: international number, digits only. Default: +961 71 121 871.
-    // WHATSAPP_NUMBER in .env overrides it; set it to an empty value there to turn the WhatsApp links off.
+    // A non-empty WHATSAPP_NUMBER in .env overrides it; an empty or missing value keeps the default.
     'whatsapp' => [
-        'number' => preg_replace('/\D+/', '', (string) env('WHATSAPP_NUMBER', '96171121871')),
+        'number' => preg_replace('/\D+/', '', (string) (env('WHATSAPP_NUMBER') ?: '96171121871')),
         'message' => env('WHATSAPP_MESSAGE', 'السلام عليكم، أودّ الاستفسار عن الدراسة والتسجيل في مجمع دار العلوم الأثرية.'),
     ],
 

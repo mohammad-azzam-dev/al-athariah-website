@@ -47,4 +47,19 @@ class WhatsappButtonsTest extends TestCase
             ->assertSee('تجهيز الاستفسار')
             ->assertDontSee('إرسال عبر واتساب');
     }
+
+    public function test_an_empty_env_value_keeps_the_default_number(): void
+    {
+        foreach (['', '+961 71 121 871'] as $value) {
+            putenv('WHATSAPP_NUMBER='.$value);
+            $_ENV['WHATSAPP_NUMBER'] = $_SERVER['WHATSAPP_NUMBER'] = $value;
+
+            $config = require config_path('athariyah.php');
+
+            $this->assertSame('96171121871', $config['whatsapp']['number']);
+        }
+
+        putenv('WHATSAPP_NUMBER');
+        unset($_ENV['WHATSAPP_NUMBER'], $_SERVER['WHATSAPP_NUMBER']);
+    }
 }
