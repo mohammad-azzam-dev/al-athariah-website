@@ -2,51 +2,55 @@
 
 namespace Tests\Feature;
 
+use App\Support\WhatsApp;
 use Tests\TestCase;
 
 class WhatsappButtonsTest extends TestCase
 {
-    public function test_home_buttons_open_whatsapp_when_a_number_is_set(): void
-    {
-        config(['athariyah.whatsapp.number' => '966500000000']);
+    private const LINK = 'href="https://wa.me/96171121871?text=';
 
+    public function test_home_buttons_open_whatsapp(): void
+    {
         $html = $this->get('/')->assertOk()->getContent();
 
-        // the two buttons plus the floating button
-        $this->assertSame(3, substr_count($html, 'href="https://wa.me/966500000000?text='));
+        // «ابدأ رحلتك», «كيف أسجّل؟» and the floating button
+        $this->assertSame(3, substr_count($html, self::LINK));
         $this->assertStringContainsString('ابدأ رحلتك — تواصل معنا عبر واتساب', $html);
         $this->assertStringContainsString('كيف أسجّل؟ — تواصل معنا عبر واتساب', $html);
     }
 
-    public function test_home_buttons_fall_back_to_their_pages_without_a_number(): void
+    public function test_inquiry_form_sends_to_whatsapp(): void
     {
-        config(['athariyah.whatsapp.number' => '']);
-
-        $html = $this->get('/')->assertOk()->getContent();
-
-        $this->assertStringNotContainsString('wa.me', $html);
-        $this->assertStringContainsString('href="'.route('path').'">ابدأ رحلتك</a>', $html);
-        $this->assertStringContainsString('href="'.route('register').'">كيف أسجّل؟</a>', $html);
-    }
-
-    public function test_inquiry_form_sends_to_whatsapp_when_a_number_is_set(): void
-    {
-        config(['athariyah.whatsapp.number' => '966500000000']);
-
         $this->get('/register')->assertOk()
-            ->assertSee('data-wa="966500000000"', false)
+            ->assertSee('data-wa="96171121871"', false)
             ->assertSee('إرسال عبر واتساب')
-            ->assertDontSee('id="inquiryWa"', false);
+            ->assertDontSee('تجهيز الاستفسار');
     }
 
-    public function test_inquiry_form_shows_a_copy_without_a_number(): void
+    public function test_floating_button_is_on_every_public_page(): void
     {
-        config(['athariyah.whatsapp.number' => '']);
+        foreach (['/', '/college', '/school', '/maqra', '/library', '/path', '/register'] as $url) {
+            $this->get($url)->assertOk()->assertSee('class="wa-float" '.self::LINK, false);
+        }
+    }
 
-        $this->get('/register')->assertOk()
-            ->assertDontSee('data-wa=', false)
-            ->assertSee('تجهيز الاستفسار')
-            ->assertDontSee('إرسال عبر واتساب');
+    public function test_an_empty_or_stale_config_still_uses_the_default_number(): void
+    {
+        // e.g. a server whose cached config was built from an empty WHATSAPP_NUMBER=
+        config(['athariyah.whatsapp.number' => '', 'athariyah.whatsapp.message' => null]);
+
+        $this->assertSame('96171121871', WhatsApp::number());
+        $this->assertStringStartsWith('https://wa.me/96171121871?text=', WhatsApp::url());
+        $this->get('/register')->assertSee('data-wa="96171121871"', false);
+        $this->assertSame(3, substr_count($this->get('/')->getContent(), self::LINK));
+    }
+
+    public function test_a_number_in_env_overrides_the_default(): void
+    {
+        config(['athariyah.whatsapp.number' => '+966 50 000 0000']);
+
+        $this->assertSame('966500000000', WhatsApp::number());
+        $this->get('/register')->assertSee('data-wa="966500000000"', false);
     }
 
     public function test_an_empty_env_value_keeps_the_default_number(): void
@@ -64,13 +68,13 @@ class WhatsappButtonsTest extends TestCase
         unset($_ENV['WHATSAPP_NUMBER'], $_SERVER['WHATSAPP_NUMBER']);
     }
 
-    public function test_floating_button_is_on_every_public_page(): void
+    public function test_css_and_js_links_carry_a_version_so_browsers_load_new_files(): void
     {
-        config(['athariyah.whatsapp.number' => '96171121871']);
+        $html = $this->get('/register')->getContent();
+        $version = filemtime(public_path('js/register.js'));
 
-        foreach (['/', '/college', '/school', '/maqra', '/library', '/path', '/register'] as $url) {
-            $this->get($url)->assertOk()
-                ->assertSee('class="wa-float" href="https://wa.me/96171121871?text=', false);
-        }
+        $this->assertStringContainsString('js/register.js?v='.$version.'"', $html);
+        $this->assertMatchesRegularExpression('#css/base\.css\?v=\d+"#', $html);
+        $this->assertDoesNotMatchRegularExpression('#/(css|js)/[a-z]+\.(css|js)"#', $html);
     }
 }

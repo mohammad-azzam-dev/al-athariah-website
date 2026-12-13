@@ -3,7 +3,7 @@
 @section('title', 'مسار الطالب')
 @section('description', 'خريطة تفاعلية لمسار الطالب في المجمع من المستوى الأول إلى الرابع، مع أداة «أين أبدأ؟» لاقتراح المستوى المناسب.')
 
-@push('styles')<link rel="stylesheet" href="{{ asset('css/path.css') }}">@endpush
+@push('styles')<link rel="stylesheet" href="{{ \App\Support\Asset::v('css/path.css') }}">@endpush
 
 @php
     $star = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></svg>';
@@ -111,5 +111,5 @@
 
 @push('scripts')
 <script>window.PATH_FINDER = @json($finderConfig);</script>
-<script src="{{ asset('js/path.js') }}"></script>
+<script src="{{ \App\Support\Asset::v('js/path.js') }}"></script>
 @endpush

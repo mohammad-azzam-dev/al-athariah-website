@@ -48,11 +48,11 @@
             setTimeout(done, 8000); // never block the page
         })();
     </script>
-    <link rel="stylesheet" href="{{ asset('css/base.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/animations.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/motion.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\Asset::v('css/base.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\Asset::v('css/animations.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\Asset::v('css/motion.css') }}">
     @stack('styles')
-    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
+    <link rel="stylesheet" href="{{ \App\Support\Asset::v('css/theme.css') }}">
     <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body data-page="{{ $page ?? Route::currentRouteName() }}">
@@ -76,8 +76,8 @@
     @include('partials.footer')
     @include('partials.whatsapp-float')
 
-    <script src="{{ asset('js/app.js') }}"></script>
-    <script src="{{ asset('js/motion.js') }}"></script>
+    <script src="{{ \App\Support\Asset::v('js/app.js') }}"></script>
+    <script src="{{ \App\Support\Asset::v('js/motion.js') }}"></script>
     @stack('scripts')
 </body>
 </html>

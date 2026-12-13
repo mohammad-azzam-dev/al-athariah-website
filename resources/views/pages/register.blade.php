@@ -3,7 +3,7 @@
 @section('title', 'التسجيل والتواصل')
 @section('description', 'خطوات الالتحاق بقسم التعليم عن بُعد في مجمع دار العلوم الأثرية، والمتطلبات لكل مستوى، والأسئلة الشائعة، ونموذج الاستفسار.')
 
-@push('styles')<link rel="stylesheet" href="{{ asset('css/register.css') }}">@endpush
+@push('styles')<link rel="stylesheet" href="{{ \App\Support\Asset::v('css/register.css') }}">@endpush
 
 @php
     $star = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></svg>';
@@ -117,10 +117,8 @@
             </div>
 
             <div class="card reg-form-card" data-anim="flip">
-                {{-- No server submission: with a WhatsApp number set, sending opens WhatsApp straight away
-                     with the message filled in; without one, the visitor gets a copy of the text. --}}
-                @php($waNumber = config('athariyah.whatsapp.number'))
-                <form id="inquiryForm" novalidate onsubmit="return false" @if ($waNumber) data-wa="{{ $waNumber }}" @endif>
+                {{-- No server submission: sending opens WhatsApp straight away with the message filled in. --}}
+                <form id="inquiryForm" novalidate onsubmit="return false" data-wa="{{ \App\Support\WhatsApp::number() }}">
                     <div class="field">
                         <label for="fName">الاسم</label>
                         <input id="fName" name="name" type="text" autocomplete="name" required aria-describedby="eName">
@@ -139,14 +137,10 @@
                         <textarea id="fMsg" name="message" rows="5" required aria-describedby="eMsg"></textarea>
                         <p class="field__err" id="eMsg" role="alert"></p>
                     </div>
-                    @if ($waNumber)
-                        <button class="btn btn--primary btn--wa-icon" type="submit">
-                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>
-                            إرسال عبر واتساب
-                        </button>
-                    @else
-                        <button class="btn btn--primary" type="submit">تجهيز الاستفسار</button>
-                    @endif
+                    <button class="btn btn--primary btn--wa-icon" type="submit">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>
+                        إرسال عبر واتساب
+                    </button>
                 </form>
 
                 <div class="reg-done" id="inquiryDone" role="status" tabindex="-1" hidden>
@@ -172,4 +166,4 @@
     </section>
 @endsection
 
-@push('scripts')<script src="{{ asset('js/register.js') }}"></script>@endpush
+@push('scripts')<script src="{{ \App\Support\Asset::v('js/register.js') }}"></script>@endpush

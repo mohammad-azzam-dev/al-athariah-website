@@ -3,8 +3,8 @@
 @section('title', 'الكلية الأثرية')
 @section('description', 'الكلية الأثرية: دبلوم العلوم الشرعية والدبلوم التخصصي والتأهيلي والمسلكي، موادها وتخصصاتها وشروط التخرج.')
 
-@push('styles')<link rel="stylesheet" href="{{ asset('css/college.css') }}">@endpush
-@push('scripts')<script src="{{ asset('js/college.js') }}"></script>@endpush
+@push('styles')<link rel="stylesheet" href="{{ \App\Support\Asset::v('css/college.css') }}">@endpush
+@push('scripts')<script src="{{ \App\Support\Asset::v('js/college.js') }}"></script>@endpush
 
 @php
     $star = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></svg>';
