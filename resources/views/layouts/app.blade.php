@@ -3,7 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', config('athariyah.name')) | {{ config('athariyah.name') }}</title>
+    {{-- Pages without their own title (the home page) show the name alone. --}}
+    <title>@hasSection('title')@yield('title') | @endif{{ config('athariyah.name') }}</title>
     <meta name="description" content="@yield('description', 'مجمع دار العلوم الأثرية — التعليم الشرعي الرقمي التفاعلي: مدرسة وكلية ومكتبة ومقرأة في مكان واحد.')">
     <meta name="theme-color" content="#1E3A2C">
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">

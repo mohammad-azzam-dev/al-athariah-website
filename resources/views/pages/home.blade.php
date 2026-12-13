@@ -1,6 +1,5 @@
 @extends('layouts.app')
 
-@section('title', 'مدرسة وكلية ومكتبة في مكان واحد')
 @section('description', 'مجمع دار العلوم الأثرية — التعليم الشرعي الرقمي التفاعلي: المدرسة الأثرية، الكلية الأثرية، المقرأة، المتون العلمية والمكتبة. ابدأ رحلتك في طلب العلم.')
 
 @push('styles')<link rel="stylesheet" href="{{ asset('css/home.css') }}">@endpush
