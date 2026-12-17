@@ -13,8 +13,8 @@ class WhatsappButtonsTest extends TestCase
     {
         $html = $this->get('/')->assertOk()->getContent();
 
-        // «ابدأ رحلتك», «كيف أسجّل؟» and the floating button
-        $this->assertSame(3, substr_count($html, self::LINK));
+        // «ابدأ رحلتك» and «كيف أسجّل؟»
+        $this->assertSame(2, substr_count($html, self::LINK));
         $this->assertStringContainsString('ابدأ رحلتك — تواصل معنا عبر واتساب', $html);
         $this->assertStringContainsString('كيف أسجّل؟ — تواصل معنا عبر واتساب', $html);
     }
@@ -27,10 +27,10 @@ class WhatsappButtonsTest extends TestCase
             ->assertDontSee('تجهيز الاستفسار');
     }
 
-    public function test_floating_button_is_on_every_public_page(): void
+    public function test_there_is_no_floating_whatsapp_button(): void
     {
         foreach (['/', '/college', '/school', '/maqra', '/library', '/path', '/register'] as $url) {
-            $this->get($url)->assertOk()->assertSee('class="wa-float" '.self::LINK, false);
+            $this->get($url)->assertOk()->assertDontSee('wa-float', false);
         }
     }
 
@@ -42,7 +42,7 @@ class WhatsappButtonsTest extends TestCase
         $this->assertSame('96171121871', WhatsApp::number());
         $this->assertStringStartsWith('https://wa.me/96171121871?text=', WhatsApp::url());
         $this->get('/register')->assertSee('data-wa="96171121871"', false);
-        $this->assertSame(3, substr_count($this->get('/')->getContent(), self::LINK));
+        $this->assertSame(2, substr_count($this->get('/')->getContent(), self::LINK));
     }
 
     public function test_a_number_in_env_overrides_the_default(): void

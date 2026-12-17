@@ -74,7 +74,6 @@
     </main>
 
     @include('partials.footer')
-    @include('partials.whatsapp-float')
 
     <script src="{{ \App\Support\Asset::v('js/app.js') }}"></script>
     <script src="{{ \App\Support\Asset::v('js/motion.js') }}"></script>
