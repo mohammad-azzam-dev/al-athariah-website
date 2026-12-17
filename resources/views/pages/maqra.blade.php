@@ -139,7 +139,7 @@
         <div class="container">
             <div class="note" data-anim="fade-up">
                 <p>{{ $data['note']['text'] }}</p>
-                <p><a class="btn btn--primary btn--sm" href="{{ route('register') }}">سجّل الآن</a> <a class="btn btn--ghost btn--sm" href="#matun">قسم المتون العلمية</a></p>
+                <p><a class="btn btn--primary btn--sm" href="{{ route('register') }}#registration">سجّل الآن</a> <a class="btn btn--ghost btn--sm" href="#matun">قسم المتون العلمية</a></p>
             </div>
         </div>
     </section>
