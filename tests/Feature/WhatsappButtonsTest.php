@@ -7,22 +7,19 @@ use Tests\TestCase;
 
 class WhatsappButtonsTest extends TestCase
 {
-    private const LINK = 'href="https://wa.me/96171121871?text=';
-
-    public function test_home_buttons_open_whatsapp(): void
+    public function test_home_page_has_no_whatsapp_links(): void
     {
         $html = $this->get('/')->assertOk()->getContent();
 
-        // only «كيف أسجّل؟» opens WhatsApp
-        $this->assertSame(1, substr_count($html, self::LINK));
-        $this->assertStringContainsString('كيف أسجّل؟ — تواصل معنا عبر واتساب', $html);
-        $this->assertStringNotContainsString('ابدأ رحلتك — تواصل معنا عبر واتساب', $html);
+        $this->assertStringNotContainsString('wa.me', $html);
+        $this->assertStringNotContainsString('btn--wa-icon', $html);
     }
 
-    public function test_start_your_journey_goes_to_the_register_page(): void
+    public function test_home_buttons_go_to_the_register_page(): void
     {
         $this->get('/')->assertOk()
-            ->assertSee('<a class="btn btn--primary" href="'.route('register').'">ابدأ رحلتك</a>', false);
+            ->assertSee('<a class="btn btn--primary" href="'.route('register').'">ابدأ رحلتك</a>', false)
+            ->assertSee('<a class="btn btn--primary" href="'.route('register').'#contact">كيف أسجّل؟</a>', false);
     }
 
     public function test_inquiry_form_sends_to_whatsapp(): void
@@ -48,7 +45,6 @@ class WhatsappButtonsTest extends TestCase
         $this->assertSame('96171121871', WhatsApp::number());
         $this->assertStringStartsWith('https://wa.me/96171121871?text=', WhatsApp::url());
         $this->get('/register')->assertSee('data-wa="96171121871"', false);
-        $this->assertSame(1, substr_count($this->get('/')->getContent(), self::LINK));
     }
 
     public function test_a_number_in_env_overrides_the_default(): void

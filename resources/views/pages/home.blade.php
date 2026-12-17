@@ -174,7 +174,7 @@
                 <h2>جاهز لتبدأ؟</h2>
                 <p>اطّلع على شروط كل مستوى وخطوات الالتحاق.</p>
                 <div class="cta__actions">
-                    @include('partials.whatsapp-button', ['class' => 'btn btn--primary', 'label' => 'كيف أسجّل؟'])
+                    <a class="btn btn--primary" href="{{ route('register') }}#contact">كيف أسجّل؟</a>
                 </div>
             </div>
         </div>
