@@ -7,9 +7,9 @@
     <title>@hasSection('title')@yield('title') | @endif{{ config('athariyah.name') }}</title>
     <meta name="description" content="@yield('description', 'مجمع دار العلوم الأثرية — التعليم الشرعي الرقمي التفاعلي: مدرسة وكلية ومكتبة ومقرأة في مكان واحد.')">
     <meta name="theme-color" content="#1E3A2C">
-    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+    <link rel="icon" href="{{ \App\Support\Asset::v('favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ \App\Support\Asset::v('favicon-32.png') }}">
+    <link rel="apple-touch-icon" href="{{ \App\Support\Asset::v('apple-touch-icon.png') }}">
     <meta property="og:image" content="{{ asset('images/brand/logo.png') }}">
     <meta property="og:title" content="@yield('title', config('athariyah.name'))">
     <meta property="og:locale" content="ar_AR">
