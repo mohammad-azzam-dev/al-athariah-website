@@ -8,7 +8,7 @@
                 @foreach (config('athariyah.nav') as $key => [$route, $label])
                     <li><a class="nav__link" href="{{ route($route) }}" @if ($current === $route) aria-current="page" @endif>{{ $label }}</a></li>
                 @endforeach
-                <li class="nav__cta"><a class="btn btn--primary btn--sm" href="{{ route('register') }}" @if ($current === 'register') aria-current="page" @endif>سجّل الآن</a></li>
+                <li class="nav__cta"><a class="btn btn--primary btn--sm" href="{{ route('register') }}#registration" @if ($current === 'register') aria-current="page" @endif>سجّل الآن</a></li>
             </ul>
         </nav>
         <div class="site-header__tools">
@@ -32,7 +32,7 @@
             @foreach (config('athariyah.nav') as $key => [$route, $label])
                 <li><a href="{{ route($route) }}" @if ($current === $route) aria-current="page" @endif>{{ $label }}</a></li>
             @endforeach
-            <li><a href="{{ route('register') }}" @if ($current === 'register') aria-current="page" @endif>سجّل الآن</a></li>
+            <li><a href="{{ route('register') }}#registration" @if ($current === 'register') aria-current="page" @endif>سجّل الآن</a></li>
         </ul>
     </div>
 </div>
