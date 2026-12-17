@@ -135,7 +135,6 @@
                 <span class="eyebrow">تسجيل</span>
                 <h2>نموذج التسجيل</h2>
                 <div class="ornament" aria-hidden="true">{!! $star !!}</div>
-                <p>سجّل رغبتك في الالتحاق: اكتب اسمك واختر المستوى، وتصلنا بياناتك عبر واتساب.</p>
             </div>
 
             <div class="card reg-form-card" data-anim="flip">
