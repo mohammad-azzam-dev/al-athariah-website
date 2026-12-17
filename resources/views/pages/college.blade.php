@@ -18,7 +18,7 @@
             <h1 data-anim="fade-up" data-delay="100">الكلية الأثرية</h1>
             <p data-anim="fade-up" data-delay="220">دبلومات متدرّجة في العلوم الشرعية: دبلوم العلوم الشرعية، ثم الدبلوم التخصصي أو التأهيلي، ثم الدبلوم المسلكي.</p>
             <div class="page-hero__actions" data-anim="fade-up" data-delay="340">
-                <a class="btn btn--primary" href="{{ route('register') }}">سجّل الآن</a>
+                <a class="btn btn--primary" href="{{ route('register') }}#registration">سجّل الآن</a>
                 <a class="btn btn--ghost" href="{{ route('path') }}">اعرف مسارك</a>
             </div>
         </div>
@@ -165,7 +165,7 @@
             <h2>ابدأ رحلتك في الكلية الأثرية</h2>
             <p>سجّل الآن، أو اعرف مستواك ومسارك المناسب.</p>
             <div class="page-hero__actions">
-                <a class="btn btn--primary" href="{{ route('register') }}">سجّل الآن</a>
+                <a class="btn btn--primary" href="{{ route('register') }}#registration">سجّل الآن</a>
                 <a class="btn btn--ghost" href="{{ route('path') }}">مسار الطالب</a>
             </div>
         </div>

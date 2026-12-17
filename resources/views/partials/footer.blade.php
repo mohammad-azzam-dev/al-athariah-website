@@ -18,7 +18,7 @@
                 <h3>للطالب</h3>
                 <ul>
                     <li><a href="{{ route('path') }}">مسار الطالب</a></li>
-                    <li><a href="{{ route('register') }}">التسجيل</a></li>
+                    <li><a href="{{ route('register') }}#registration">التسجيل</a></li>
                     <li><a href="{{ route('register') }}#faq">الأسئلة الشائعة</a></li>
                 </ul>
             </div>

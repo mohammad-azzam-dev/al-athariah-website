@@ -16,7 +16,7 @@
         'questions' => $finder['questions'],
         'levelNames' => $finder['level_names'],
         'levelLinks' => $linkMap,
-        'registerUrl' => route('register'),
+        'registerUrl' => route('register').'#registration',
     ];
 @endphp
 

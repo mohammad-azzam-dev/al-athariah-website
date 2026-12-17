@@ -18,7 +18,7 @@
             <h1 data-anim="fade-up" data-delay="100">المدرسة الأثرية</h1>
             <p data-anim="fade-up" data-delay="220">الثانوية العامة الشرعية في مجمع دار العلوم الأثرية. تبدأ بها رحلتك مع «برنامج درجات»، البرنامج العلمي التدريجي.</p>
             <div class="page-hero__actions" data-anim="fade-up" data-delay="340">
-                <a class="btn btn--primary" href="{{ route('register') }}">سجّل الآن</a>
+                <a class="btn btn--primary" href="{{ route('register') }}#registration">سجّل الآن</a>
                 <a class="btn btn--ghost" href="#subjects">استعرض المواد</a>
             </div>
         </div>
@@ -155,7 +155,7 @@
             <h2>ابدأ رحلتك من «درجات»</h2>
             <p>سجّل الآن، وتعرّف على مسارك الكامل من المدرسة إلى الكلية.</p>
             <div class="page-hero__actions school-cta__actions">
-                <a class="btn btn--primary" href="{{ route('register') }}">سجّل الآن</a>
+                <a class="btn btn--primary" href="{{ route('register') }}#registration">سجّل الآن</a>
                 <a class="btn btn--ghost" href="{{ route('path') }}">مسار الطالب</a>
             </div>
         </div>
