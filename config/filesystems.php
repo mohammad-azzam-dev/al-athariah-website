@@ -38,9 +38,12 @@ return [
             'report' => false,
         ],
 
+        // Files are saved straight into public/storage, so the web server serves them with no
+        // `php artisan storage:link` (shared hosts such as Hostinger block the symlink it needs).
+        // If public/storage is already that symlink, it resolves to the same place.
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            'root' => public_path('storage'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
             'throw' => false,

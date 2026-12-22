@@ -29,18 +29,12 @@ Content arrays: `app/Data/*Data.php` · Views: `resources/views/pages` · Animat
 
 ### Book files: stored on the hosting server (default)
 
-Uploaded book files are saved with Laravel's **public** storage on the hosting server, in `storage/app/public/library/`, under random file names. Visitors open them from the library through `/library/books/{id}/file`, which checks that the book is published and then forwards to the public file at `/storage/library/<file>`.
+Uploaded book files are saved with Laravel's **public** disk, which on this site saves **straight into `public/storage`** (`public/storage/library/`, random file names). No `php artisan storage:link` is needed: shared hosts such as Hostinger block the `symlink()`/`exec()` functions it uses. Visitors open a file from the library through `/library/books/{id}/file`, which checks that the book is published and then forwards to `/storage/library/<file>`, served directly by the web server.
 
-Once per server:
-
-```bash
-php artisan storage:link        # creates public/storage -> storage/app/public
-```
-
-- The admin dashboard shows a warning, with this command, until the link exists.
-- The server must be able to write to `storage/`.
+- The server must be able to write to `public/storage`. Laravel creates the folder on the first upload, and the admin dashboard warns if it can't.
 - PHP's upload limits must allow the file size you need (up to 100 MB by default): `upload_max_filesize` and `post_max_size` in the hosting panel or `php.ini`.
-- **Keep `storage/app/public` when redeploying and include it in backups.** It holds the uploaded books.
+- **Keep `public/storage` when redeploying and include it in backups.** It holds the uploaded books. It is git-ignored, so `git pull` doesn't touch it.
+- Files uploaded before this change, which were saved in `storage/app/public`, are moved into `public/storage` automatically the first time they are opened.
 - Files are public: anyone with a file's direct `/storage/...` link can open it, even after the book is hidden. Hiding a book only removes its link from the site.
 
 Limits (types, size) are in `config/athariyah.php` → `books`.

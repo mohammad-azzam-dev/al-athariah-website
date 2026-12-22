@@ -47,10 +47,49 @@ class Book extends Model
     }
 
     /** Remove the stored digital copy (if any) and clear its columns. */
+    /**
+     * Files uploaded before the public disk moved to public/storage were saved in
+     * storage/app/public. Move such a file into place; true when the file is available.
+     */
+    public function ensureFileInPlace(): bool
+    {
+        if (! $this->hasFile()) {
+            return false;
+        }
+        $disk = Storage::disk($this->file_disk);
+        if ($disk->exists($this->file_path)) {
+            return true;
+        }
+        $legacy = $this->legacyPublicPath();
+        if (! $legacy || ! is_file($legacy)) {
+            return false;
+        }
+        $target = $disk->path($this->file_path);
+        if (! is_dir(dirname($target))) {
+            @mkdir(dirname($target), 0755, true);
+        }
+
+        return @rename($legacy, $target) || (@copy($legacy, $target) && @unlink($legacy));
+    }
+
+    /** Where a public-disk file lived before public/storage became the disk root. */
+    private function legacyPublicPath(): ?string
+    {
+        if ($this->file_disk !== 'public') {
+            return null;
+        }
+        $legacy = storage_path('app/public/'.ltrim($this->file_path, '/'));
+
+        return realpath(dirname($legacy)) !== realpath(dirname(Storage::disk('public')->path($this->file_path))) ? $legacy : null;
+    }
+
     public function deleteFile(): void
     {
         if ($this->hasFile()) {
             Storage::disk($this->file_disk)->delete($this->file_path);
+            if (($legacy = $this->legacyPublicPath()) && is_file($legacy)) {
+                @unlink($legacy);
+            }
         }
         $this->forceFill(['file_disk' => null, 'file_path' => null, 'file_name' => null, 'file_mime' => null, 'file_size' => null]);
     }

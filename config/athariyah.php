@@ -13,8 +13,8 @@ return [
     ],
 
     // Digital copies of library books (admin uploads). Stored on the hosting server in
-    // Laravel's public storage (storage/app/public, linked to public/storage with
-    // `php artisan storage:link`). Set BOOKS_DISK=r2 to use Cloudflare R2 instead.
+    // Laravel's public storage, which saves straight into public/storage (no storage:link
+    // needed). Set BOOKS_DISK=r2 to use Cloudflare R2 instead.
     'books' => [
         // An empty value, or "r2" without R2 keys (e.g. a leftover from an old .env), uses the hosting server.
         'disk' => (static function () {

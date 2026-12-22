@@ -188,14 +188,34 @@ class AdminBooksTest extends TestCase
         }
     }
 
-    public function test_the_dashboard_says_when_storage_link_is_missing(): void
+    public function test_the_dashboard_never_asks_for_storage_link(): void
     {
         $this->actingAs($this->admin());
-        $link = public_path('storage');
-        $exists = file_exists($link);
 
         $html = $this->get('/admin')->assertOk()->getContent();
-        $this->assertSame(! $exists, str_contains($html, 'php artisan storage:link'));
+        $this->assertStringNotContainsString('storage:link', $html);
+        $this->assertStringNotContainsString('callout-warning', $html);
         $this->assertStringContainsString('حجم الملفات على خادم الموقع', $html);
+    }
+
+    public function test_the_public_disk_saves_into_public_storage(): void
+    {
+        $this->assertSame(public_path('storage'), config('filesystems.disks.public.root'));
+    }
+
+    public function test_a_file_saved_in_the_old_place_is_moved_when_opened(): void
+    {
+        // uploaded before this change: in storage/app/public, which needed storage:link
+        $book = Book::first();
+        $book->forceFill(['file_disk' => 'public', 'file_path' => 'library/old-upload.pdf', 'file_name' => 'old.pdf', 'is_published' => true])->save();
+        $legacy = storage_path('app/public/library/old-upload.pdf');
+        @mkdir(dirname($legacy), 0755, true);
+        file_put_contents($legacy, '%PDF-1.4 old');
+
+        $this->get(route('library.book.file', $book))->assertRedirect(asset('storage/library/old-upload.pdf'));
+
+        Storage::disk('public')->assertExists('library/old-upload.pdf');
+        $this->assertSame('%PDF-1.4 old', Storage::disk('public')->get('library/old-upload.pdf'));
+        $this->assertFileDoesNotExist($legacy);
     }
 }
