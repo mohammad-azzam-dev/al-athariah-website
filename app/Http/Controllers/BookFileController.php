@@ -19,7 +19,7 @@ class BookFileController extends Controller
         $disk = Storage::disk($book->file_disk);
 
         if ($book->file_disk === 'public') {
-            abort_unless($disk->exists($book->file_path), 404);
+            abort_unless($book->ensureFileInPlace(), 404);
 
             // built from the current request's address, so it works whatever APP_URL says
             return redirect()->to(asset('storage/'.ltrim($book->file_path, '/')));

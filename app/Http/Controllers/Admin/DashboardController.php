@@ -46,13 +46,10 @@ class DashboardController extends Controller
         }
         $root = $cfg['root'] ?? null;
         if ($root && ! is_dir($root) && ! @mkdir($root, 0755, true)) {
-            return "تعذّر إنشاء مجلد التخزين {$root}؛ تأكد من صلاحيات الكتابة على مجلد storage.";
+            return "تعذّر إنشاء مجلد التخزين {$root}؛ تأكد من صلاحيات الكتابة على المجلد.";
         }
         if ($root && ! is_writable($root)) {
-            return "مجلد التخزين {$root} غير قابل للكتابة؛ امنح الخادم صلاحية الكتابة على مجلد storage.";
-        }
-        if ($disk === 'public' && ! file_exists(public_path('storage'))) {
-            return 'شغّل الأمر php artisan storage:link مرة واحدة على الخادم حتى تُفتح الملفات المرفوعة للزوار.';
+            return "مجلد التخزين {$root} غير قابل للكتابة؛ امنح الخادم صلاحية الكتابة عليه.";
         }
 
         return null;

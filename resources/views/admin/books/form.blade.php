@@ -2,7 +2,8 @@
 @php
     $editing = $book->exists;
     $books = config('athariyah.books');
-    $maxMb = round($books['max_kb'] / 1024);
+    $maxBytes = \App\Support\UploadLimit::bytes();
+    $maxMb = \App\Support\UploadLimit::megabytes($maxBytes);
     $err = fn ($f) => $errors->has($f) ? ' is-invalid' : '';
 @endphp
 @section('title', $editing ? 'تعديل كتاب' : 'إضافة كتاب')
@@ -118,12 +119,13 @@
                     @endif
                     <span class="form-label d-block">{{ $book->hasFile() ? 'استبدال الملف' : 'رفع ملف' }}</span>
                     <label class="admin-picker{{ $err('file') }}" for="file">
-                        <input id="file" type="file" name="file" class="visually-hidden" accept=".{{ implode(',.', $books['mimes']) }}">
+                        <input id="file" type="file" name="file" class="visually-hidden" accept=".{{ implode(',.', $books['mimes']) }}" data-max-bytes="{{ $maxBytes }}" data-too-large="{{ \App\Support\UploadLimit::tooLargeMessage() }}" aria-describedby="file-size-err">
                         <span class="btn btn-outline-primary btn-sm"><i class="bi bi-folder2-open"></i> اختيار ملف</span>
                         <span class="admin-picker__name text-secondary" id="file-name">لم يُختر ملف</span>
                     </label>
                     @error('file')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
-                    <div class="form-text">PDF أو EPUB أو Word، حتى {{ $maxMb }} ميغابايت. يُحفظ {{ $books['disk'] === 'public' ? 'على خادم الموقع' : 'في '.strtoupper($books['disk']) }} ويظهر للزوار زر «قراءة / تحميل».</div>
+                    <div class="invalid-feedback d-block" id="file-size-err" role="alert" hidden></div>
+                    <div class="form-text">PDF أو EPUB أو Word، حتى {{ $maxMb }} ميغابايت{{ \App\Support\UploadLimit::setByServer() ? ' (حدّ الرفع في إعدادات الاستضافة)' : '' }}. يُحفظ {{ $books['disk'] === 'public' ? 'على خادم الموقع' : 'في '.strtoupper($books['disk']) }} ويظهر للزوار زر «قراءة / تحميل».</div>
                 </div>
             </div>
 
@@ -157,10 +159,20 @@
         function sync() { wrap.hidden = prog.value !== 'maqra'; }
         prog.addEventListener('change', sync); sync();
         var file = document.getElementById('file'), name = document.getElementById('file-name');
+        var sizeErr = document.getElementById('file-size-err'), max = parseInt(file.getAttribute('data-max-bytes'), 10) || 0;
+        function tooBig() { var f = file.files[0]; return !!(f && max && f.size > max); }
         file.addEventListener('change', function () {
             var f = file.files[0];
             name.textContent = f ? f.name + ' (' + (f.size / 1048576).toFixed(1) + ' MB)' : 'لم يُختر ملف';
             name.classList.toggle('text-secondary', !f);
+            // too big for the server: say so now instead of uploading it for nothing
+            var big = tooBig();
+            sizeErr.hidden = !big;
+            sizeErr.textContent = big ? file.getAttribute('data-too-large') : '';
+            file.closest('.admin-picker').classList.toggle('is-invalid', big);
+        });
+        file.form.addEventListener('submit', function (e) {
+            if (tooBig()) { e.preventDefault(); sizeErr.hidden = false; sizeErr.textContent = file.getAttribute('data-too-large'); file.closest('.admin-picker').scrollIntoView({ block: 'center' }); }
         });
     })();
 </script>
