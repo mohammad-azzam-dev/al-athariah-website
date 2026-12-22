@@ -10,12 +10,12 @@
 @endphp
 
 @section('content')
-    @unless ($diskReady)
+    @if ($diskProblem)
         <div class="callout callout-warning mb-4">
-            <h5 class="mb-1"><i class="bi bi-cloud-slash me-1"></i> تخزين الملفات غير مُعدّ بعد</h5>
-            <p class="mb-0">لرفع النسخ الرقمية إلى Cloudflare R2 أضف قيم <code>R2_ACCESS_KEY_ID</code> و<code>R2_SECRET_ACCESS_KEY</code> و<code>R2_BUCKET</code> و<code>R2_ENDPOINT</code> في ملف <code>.env</code>. يمكنك إضافة الكتب وتعديلها الآن، ورفع الملفات بعد الإعداد.</p>
+            <h5 class="mb-1"><i class="bi bi-hdd-network me-1"></i> تخزين الملفات يحتاج خطوة إعداد</h5>
+            <p class="mb-0">{{ $diskProblem }} يمكنك إضافة الكتب وتعديلها الآن.</p>
         </div>
-    @endunless
+    @endif
 
     <div class="row">
         <div class="col-lg-3 col-6">
@@ -41,9 +41,9 @@
         </div>
         <div class="col-lg-3 col-6">
             <div class="small-box admin-box admin-box--ink">
-                <div class="inner"><h3 dir="ltr">{{ $fmt($stats['storage']) }}</h3><p>حجم الملفات على {{ strtoupper($disk) }}</p></div>
+                <div class="inner"><h3 dir="ltr">{{ $fmt($stats['storage']) }}</h3><p>حجم الملفات على {{ $diskLabel }}</p></div>
                 <i class="small-box-icon bi bi-cloud-fill"></i>
-                <span class="small-box-footer">{{ $diskReady ? 'متصل' : 'غير مُعدّ' }}</span>
+                <span class="small-box-footer">{{ $diskProblem ? 'يحتاج إعدادًا' : 'جاهز' }}</span>
             </div>
         </div>
     </div>

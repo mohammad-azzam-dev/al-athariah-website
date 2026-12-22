@@ -17,8 +17,9 @@ class AdminBooksTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        config(['athariyah.books.disk' => 'r2']);
-        Storage::fake('r2');
+        // the default: Laravel's public storage on the hosting server
+        $this->assertSame('public', config('athariyah.books.disk'));
+        Storage::fake('public');
     }
 
     private function admin(): User
@@ -94,9 +95,10 @@ class AdminBooksTest extends TestCase
 
         $book = Book::where('title', 'كتاب الاختبار')->firstOrFail();
         $this->assertTrue($book->hasFile());
-        $this->assertSame('r2', $book->file_disk);
+        $this->assertSame('public', $book->file_disk);
+        $this->assertStringStartsWith('library/', $book->file_path);
         $this->assertSame('test.pdf', $book->file_name);
-        Storage::disk('r2')->assertExists($book->file_path);
+        Storage::disk('public')->assertExists($book->file_path);
 
         $record = collect(LibraryData::get()['records'])->firstWhere('id', 'b'.$book->id);
         $this->assertSame(route('library.book.file', $book), $record['file']);
@@ -126,20 +128,20 @@ class AdminBooksTest extends TestCase
             ->assertRedirect('/admin/books');
         $book->refresh();
         $this->assertSame('عنوان جديد', $book->title);
-        Storage::disk('r2')->assertMissing($first);
-        Storage::disk('r2')->assertExists($book->file_path);
+        Storage::disk('public')->assertMissing($first);
+        Storage::disk('public')->assertExists($book->file_path);
 
         $second = $book->file_path;
         $this->put("/admin/books/{$book->id}", $this->payload(['remove_file' => '1']));
         $book->refresh();
         $this->assertFalse($book->hasFile());
-        Storage::disk('r2')->assertMissing($second);
+        Storage::disk('public')->assertMissing($second);
 
         $this->put("/admin/books/{$book->id}", $this->payload(['file' => UploadedFile::fake()->create('c.pdf', 10, 'application/pdf')]));
         $third = $book->refresh()->file_path;
         $this->delete("/admin/books/{$book->id}")->assertRedirect('/admin/books');
         $this->assertModelMissing($book);
-        Storage::disk('r2')->assertMissing($third);
+        Storage::disk('public')->assertMissing($third);
     }
 
     public function test_the_public_file_link_only_serves_published_books(): void
@@ -149,8 +151,8 @@ class AdminBooksTest extends TestCase
         $book = Book::where('title', 'كتاب الاختبار')->firstOrFail();
         auth()->logout();
 
-        $response = $this->get(route('library.book.file', $book));
-        $this->assertContains($response->getStatusCode(), [200, 302]);
+        // published: forwards to the public file on the hosting server
+        $this->get(route('library.book.file', $book))->assertRedirect(asset('storage/'.$book->file_path));
 
         $book->update(['is_published' => false]);
         $this->get(route('library.book.file', $book))->assertNotFound();
@@ -165,5 +167,35 @@ class AdminBooksTest extends TestCase
         Book::first()->update(['is_published' => true]);
 
         $this->assertCount(1, LibraryData::get()['records']);
+    }
+
+    public function test_r2_without_keys_falls_back_to_the_hosting_server(): void
+    {
+        foreach ([['r2', '', 'public'], ['', '', 'public'], ['r2', 'key123', 'r2'], ['local', '', 'local']] as [$disk, $key, $expected]) {
+            foreach (['BOOKS_DISK' => $disk, 'R2_ACCESS_KEY_ID' => $key] as $name => $value) {
+                putenv($name.'='.$value);
+                $_ENV[$name] = $_SERVER[$name] = $value;
+            }
+
+            $config = require config_path('athariyah.php');
+
+            $this->assertSame($expected, $config['books']['disk'], "BOOKS_DISK={$disk} key={$key}");
+        }
+
+        foreach (['BOOKS_DISK', 'R2_ACCESS_KEY_ID'] as $name) {
+            putenv($name);
+            unset($_ENV[$name], $_SERVER[$name]);
+        }
+    }
+
+    public function test_the_dashboard_says_when_storage_link_is_missing(): void
+    {
+        $this->actingAs($this->admin());
+        $link = public_path('storage');
+        $exists = file_exists($link);
+
+        $html = $this->get('/admin')->assertOk()->getContent();
+        $this->assertSame(! $exists, str_contains($html, 'php artisan storage:link'));
+        $this->assertStringContainsString('حجم الملفات على خادم الموقع', $html);
     }
 }

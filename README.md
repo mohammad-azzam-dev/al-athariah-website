@@ -27,22 +27,24 @@ Content arrays: `app/Data/*Data.php` · Views: `resources/views/pages` · Animat
 - Books live in the `books` table. The migration seeds it with the full catalogue from `LibraryData`, so `/library` reads from the database (falling back to the static list if the table is missing or empty).
 - Password-reset emails need `MAIL_*` configured in `.env`.
 
-### Cloudflare R2 storage for book files
+### Book files: stored on the hosting server (default)
 
-Files are stored privately on the `r2` disk (S3-compatible). Visitors get a short-lived signed link from `/library/books/{id}/file`.
+Uploaded book files are saved with Laravel's **public** storage on the hosting server, in `storage/app/public/library/`, under random file names. Visitors open them from the library through `/library/books/{id}/file`, which checks that the book is published and then forwards to the public file at `/storage/library/<file>`.
 
-1. In Cloudflare: **R2 → Create bucket** (keep it private).
-2. **R2 → Manage API tokens → Create token** with *Object Read & Write* on that bucket.
-3. Add to `.env` (never commit these):
+Once per server:
 
-   ```env
-   BOOKS_DISK=r2
-   R2_ACCESS_KEY_ID=...
-   R2_SECRET_ACCESS_KEY=...
-   R2_BUCKET=athariah-library
-   R2_ENDPOINT=https://<ACCOUNT_ID>.r2.cloudflarestorage.com
-   ```
+```bash
+php artisan storage:link        # creates public/storage -> storage/app/public
+```
 
-4. `php artisan config:clear` (or `config:cache` in production).
+- The admin dashboard shows a warning, with this command, until the link exists.
+- The server must be able to write to `storage/`.
+- PHP's upload limits must allow the file size you need (up to 100 MB by default): `upload_max_filesize` and `post_max_size` in the hosting panel or `php.ini`.
+- **Keep `storage/app/public` when redeploying and include it in backups.** It holds the uploaded books.
+- Files are public: anyone with a file's direct `/storage/...` link can open it, even after the book is hidden. Hiding a book only removes its link from the site.
 
-For local development without R2, set `BOOKS_DISK=local`. Limits (types, size, link lifetime) are in `config/athariyah.php` → `books`.
+Limits (types, size) are in `config/athariyah.php` → `books`.
+
+### Optional: Cloudflare R2 instead
+
+Set `BOOKS_DISK=r2` and the `R2_*` values in `.env`: `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`, and `R2_ENDPOINT=https://<ACCOUNT_ID>.r2.cloudflarestorage.com`. Files are then stored privately in R2, and visitors get a short-lived signed link. If `BOOKS_DISK=r2` is set without R2 keys, the site uses the hosting server.
