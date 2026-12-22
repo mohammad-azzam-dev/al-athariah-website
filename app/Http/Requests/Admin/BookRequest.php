@@ -4,6 +4,7 @@ namespace App\Http\Requests\Admin;
 
 use App\Data\LibraryData;
 use App\Models\Book;
+use App\Support\UploadLimit;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -48,7 +49,19 @@ class BookRequest extends FormRequest
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:1000000'],
             'is_published' => ['boolean'],
             'remove_file' => ['boolean'],
-            'file' => ['nullable', 'file', 'mimes:'.implode(',', $books['mimes']), 'max:'.$books['max_kb']],
+            'file' => ['nullable', 'file', 'mimes:'.implode(',', $books['mimes']), 'max:'.intdiv(UploadLimit::bytes(), 1024)],
+        ];
+    }
+
+    public function messages(): array
+    {
+        $file = $this->file('file');
+        $tooBig = $file && in_array($file->getError(), [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true);
+
+        return [
+            // PHP refused the file because of its size (upload_max_filesize)
+            'file.uploaded' => $tooBig ? UploadLimit::tooLargeMessage() : 'تعذّر رفع الملف؛ حاول مرة أخرى.',
+            'file.max' => UploadLimit::tooLargeMessage(),
         ];
     }
 

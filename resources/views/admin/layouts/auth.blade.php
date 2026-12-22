@@ -21,7 +21,7 @@
     <div class="card card-outline admin-auth__card">
         <div class="card-header text-center"><h1 class="h4 mb-0 admin-title">@yield('heading')</h1></div>
         <div class="card-body login-card-body">
-            @if (session('status'))
+            @if (request()->hasSession() && session('status'))
                 <div class="alert alert-success small" role="alert">{{ session('status') }}</div>
             @endif
             @yield('content')
