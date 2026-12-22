@@ -12,9 +12,16 @@ return [
         'message' => env('WHATSAPP_MESSAGE', 'السلام عليكم، أودّ الاستفسار عن الدراسة والتسجيل في مجمع دار العلوم الأثرية.'),
     ],
 
-    // Digital copies of library books (admin uploads). Cloudflare R2 by default.
+    // Digital copies of library books (admin uploads). Stored on the hosting server in
+    // Laravel's public storage (storage/app/public, linked to public/storage with
+    // `php artisan storage:link`). Set BOOKS_DISK=r2 to use Cloudflare R2 instead.
     'books' => [
-        'disk' => env('BOOKS_DISK', 'r2'),
+        // An empty value, or "r2" without R2 keys (e.g. a leftover from an old .env), uses the hosting server.
+        'disk' => (static function () {
+            $disk = env('BOOKS_DISK') ?: 'public';
+
+            return $disk === 'r2' && ! env('R2_ACCESS_KEY_ID') ? 'public' : $disk;
+        })(),
         'directory' => env('BOOKS_DIRECTORY', 'library'),
         'max_kb' => (int) env('BOOKS_MAX_KB', 102400),          // 100 MB
         'link_minutes' => (int) env('BOOKS_LINK_MINUTES', 30),  // signed download link lifetime

@@ -108,7 +108,7 @@
                             <i class="bi bi-file-earmark-pdf"></i>
                             <div>
                                 <a href="{{ route('library.book.file', $book) }}" target="_blank" rel="noopener" class="fw-semibold d-block text-break">{{ $book->file_name }}</a>
-                                <span class="small text-secondary" dir="ltr">{{ $book->humanFileSize() }} · {{ strtoupper($book->file_disk) }}</span>
+                                <span class="small text-secondary" dir="ltr">{{ $book->humanFileSize() }} · {{ $book->file_disk === 'public' ? 'خادم الموقع' : strtoupper($book->file_disk) }}</span>
                             </div>
                         </div>
                         <div class="form-check mb-3">
@@ -123,7 +123,7 @@
                         <span class="admin-picker__name text-secondary" id="file-name">لم يُختر ملف</span>
                     </label>
                     @error('file')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
-                    <div class="form-text">PDF أو EPUB أو Word، حتى {{ $maxMb }} ميغابايت. يُحفظ في Cloudflare R2 ويظهر للزوار زر «قراءة / تحميل».</div>
+                    <div class="form-text">PDF أو EPUB أو Word، حتى {{ $maxMb }} ميغابايت. يُحفظ {{ $books['disk'] === 'public' ? 'على خادم الموقع' : 'في '.strtoupper($books['disk']) }} ويظهر للزوار زر «قراءة / تحميل».</div>
                 </div>
             </div>
 
